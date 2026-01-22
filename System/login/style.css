@@ -1,0 +1,191 @@
+body {
+    background: url('jhon.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ccffcc; /* soft greenish white text */
+}
+
+.container {
+    background: #0a0f0a;
+    width: 450px;
+    padding: 1.5rem;
+    margin: 50px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 25px #00ff66, 0 0 40px #00ff6699;
+    border: 1px solid #00ff6699;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    color: #ccffcc;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #00ff66, #003322, #00ff66);
+    background-size: 400% 400%;
+    animation: neonGlow 10s linear infinite;
+    z-index: -1;
+    opacity: 0.08;
+}
+
+@keyframes neonGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1.3rem;
+    margin-bottom: 0.4rem;
+    color: #00ff66;
+    text-shadow: 0 0 10px #00ff66;
+}
+
+form {
+    margin: 0 2rem;
+}
+
+.input-group {
+    padding: 1% 0;
+    position: relative;
+}
+
+.input-group i {
+    position: absolute;
+    color: #00ff66;
+}
+
+input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #00ff66aa;
+    padding-left: 1.5rem;
+    font-size: 15px;
+    color: #ccffcc;
+}
+
+input:focus {
+    border-bottom: 2px solid #00ff66;
+    outline: none;
+}
+
+input::placeholder {
+    color: #66ff99;
+    opacity: 0;
+}
+
+label {
+    color: #66ff99;
+    position: relative;
+    left: 1.2em;
+    top: -1.3em;
+    cursor: auto;
+    transition: 0.3s ease all;
+}
+
+input:focus ~ label,
+input:not(:placeholder-shown) ~ label {
+    top: -3em;
+    color: #00ff66;
+    font-size: 15px;
+}
+
+.recover {
+    text-align: right;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.recover a {
+    text-decoration: none;
+    color: #00ff99;
+}
+
+.recover a:hover {
+    color: #00ff66;
+    text-decoration: underline;
+}
+
+.btn {
+    font-size: 1.1rem;
+    padding: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #00ff66;
+    width: 100%;
+    background-color: #003322;
+    color: #00ff66;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 10px #00ff66;
+}
+
+.btn:hover {
+    background-color: #001a11;
+    box-shadow: 0 0 20px #00ff66, 0 0 30px #00ff66;
+}
+
+.or {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    color: #66ff99;
+}
+
+.icons {
+    text-align: center;
+}
+
+.icons i {
+    color: #00ff66;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: 2px solid #00ff66;
+    margin: 0 15px;
+    transition: 0.5s;
+}
+
+.icons i:hover {
+    background: #001a11;
+    font-size: 1.6rem;
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 15px #00ff66;
+}
+
+.links {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 4rem;
+    margin-top: 0.9rem;
+    font-weight: bold;
+    color: #00ff99;
+}
+
+button {
+    color: #00ff99;
+    border: none;
+    background-color: transparent;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+button:hover {
+    text-decoration: underline;
+    color: #00ff66;
+}

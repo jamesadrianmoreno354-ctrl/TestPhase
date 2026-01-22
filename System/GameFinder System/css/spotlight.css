@@ -1,0 +1,111 @@
+/* Spotlight Section */
+.spotlight-section {
+  margin: 2rem 0;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,255,153,0.08);
+}
+
+.spotlight-section h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px rgba(0,255,153,0.2);
+}
+
+.spotlight-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Spotlight Cards */
+.spotlight-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  width: 220px;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--card-glow);
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+}
+
+.spotlight-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.spotlight-card h3 {
+  font-size: 1rem;
+  margin: 6px 0 4px;
+  color: var(--accent);
+}
+
+.spotlight-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Indie Badge */
+.indie-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #0a0d0f;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+
+.refresh-btn {
+  background: var(--accent);
+  color: #0a0d0f;
+  font-weight: bold;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.refresh-btn:hover {
+  background: #00ffcc;
+}
+
+/* Header row with title + refresh button */
+.spotlight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+/* Compact refresh button inline with title */
+.refresh-btn {
+  background: var(--accent);
+  color: #0a0d0f;
+  font-weight: bold;
+  padding: 4px 8px;   /* smaller size */
+  font-size: 0.8rem;  /* smaller text */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.refresh-btn:hover {
+  background: #00ffcc;
+}

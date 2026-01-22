@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Game Finder — Neon</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Segoe+UI:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles (you can move to styles.css) -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/spotlight.css">
+</head>
+
+<body>
+    <header class="header" role="banner">
+        <div class="logo">GameFinder</div>
+
+        <div class="search-container" role="search" aria-label="Search games">
+            <input class="search-input" type="search" placeholder="Search games, e.g. 'Zelda'..."
+                aria-label="Search input">
+            <button class="search-button" aria-label="Search">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"
+                    aria-hidden="true">
+                    <path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+            </button>
+            <button id="mic-btn" class="mic-button" aria-label="Voice search" title="Voice search (click)">
+                🎤
+            </button>
+        </div>
+        <a href="http://localhost/login/login.php" class="login-btn">Login/SignUp</a>
+    </header>
+
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <ul class="menu">
+            <li><a href="#recommended">Recommended</a></li>
+            <li><a href="#anime">Anime</a></li>
+            <li><a href="#casual">Casual</a></li>
+            <li><a href="#action">Action</a></li>
+            <li><a href="#puzzle">Puzzle</a></li>
+            <li><a href="#more">More</a></li>
+        </ul>
+    </nav>
+
+    <div class="platform-sidebar">
+        <h3>Platforms</h3>
+        <button onclick="filterByPlatform(4)">PC</button>
+        <button onclick="filterByPlatform(21)">Android</button>
+        <button onclick="filterByPlatform(3)">iOS</button>
+        <button onclick="filterByPlatform(18)">PlayStation</button>
+        <button onclick="filterByPlatform(1)">Xbox</button>
+        <button onclick="filterByPlatform(7)">Nintendo Switch</button>
+    </div>
+
+
+    <main class="main" role="main">
+        <!-- Mood section -->
+        <section class="section" id="mood-section" aria-labelledby="moodTitle">
+            <h2 id="moodTitle">Discover games by mood</h2>
+            <div class="mood-buttons" role="toolbar" aria-label="Mood selection">
+                <button data-mood="relaxing">Relaxing</button>
+                <button data-mood="competitive">Competitive</button>
+                <button data-mood="story">Story</button>
+                <button data-mood="party">Party</button>
+                <button data-mood="horror">Horror</button>
+                <button data-mood="adventure">Adventure</button>
+                <button data-mood="puzzle">Puzzle</button>
+                <button data-mood="retro">Retro</button>
+                <button data-mood="scifi">Sci-Fi</button>
+            </div>
+
+            <div id="games" class="games-container" aria-live="polite">
+                <!-- Mood-based results will appear here -->
+            </div>
+        </section>
+
+        <section id="mba" class="section" aria-labelledby="mbaTitle">
+            <h2 id="mbaTitle">🧠 Games often discovered together</h2>
+            <div id="mba-pairs-list" class="games-container"></div>
+            <canvas id="mbaChart"></canvas>
+        </section>
+
+        <section id="spotlight" class="spotlight-section" aria-labelledby="spotlightTitle">
+            <div class="spotlight-header">
+                <h2 id="spotlightTitle">🎯 Indie Spotlight</h2>
+                <button class="refresh-btn" aria-label="Refresh Indie Spotlight">🔄</button>
+            </div>
+            <div id="spotlight-container" class="spotlight-container">
+                <!-- Indie spotlight cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- Categories wrapper (initially visible) -->
+        <section id="categories-wrapper" class="categories-wrapper">
+            <h2>Featured categories</h2>
+
+            <div class="section" id="recommended">
+                <h3>Recommended</h3>
+                <div class="games-container" id="recommended-container"></div>
+            </div>
+
+            <div class="section" id="anime">
+                <h3>Anime</h3>
+                <div class="games-container" id="anime-container"></div>
+            </div>
+
+            <div class="section" id="casual">
+                <h3>Casual</h3>
+                <div class="games-container" id="casual-container"></div>
+            </div>
+
+            <div class="section" id="action">
+                <h3>Action</h3>
+                <div class="games-container" id="action-container"></div>
+            </div>
+
+            <div class="section" id="simulation">
+                <h3>Simulation</h3>
+                <div class="games-container" id="simulation-container"></div>
+            </div>
+
+            <div class="section" id="puzzle">
+                <h3>Puzzle</h3>
+                <div class="games-container" id="puzzle-container"></div>
+            </div>
+
+            <div class="section" id="adult" aria-hidden="true">
+                <h3>Adult</h3>
+                <div class="games-container" id="adult-container"></div>
+            </div>
+        </section>
+
+        <!-- Search results grid (hidden until search) -->
+        <section class="section" id="search-results" aria-live="polite">
+            <div class="app-grid" id="app-grid"></div>
+        </section>
+    </main>
+
+    <!-- Modal placeholder (used by JS) -->
+    <div id="modal-root" aria-hidden="true"></div>
+
+    <footer class="footer">
+        <small>Data provided by RAWG • UI inspired by neon cyber aesthetics</small>
+    </footer>
+
+    <!-- Scripts (defer for safety) -->
+    <script src="js/chart.umd.js" defer></script>
+    <script src="js/apps.js" defer></script>
+    <script src="js/spotlight.js" defer></script>
+    <script src="js/mba.js" defer></script>
+
+
+</body>
+
+</html>
